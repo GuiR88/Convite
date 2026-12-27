@@ -464,13 +464,7 @@ skyDraw();addEventListener('resize',skyDraw)
                     <p class="text-sm text-silver-200 mb-4">
                         Obrigada, <strong id="confirmed-guest-name" class="text-white"></strong>! Seu nome já está na lista da festa da Lara.
                     </p>
-                    <button 
-                        type="button" 
-                        id="confirm-another-btn"
-                        class="text-xs text-silver-300 hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
-                    >
-                        Confirmar outro convidado
-                    </button>
+                    
                 </div>
             </div></dialog>
     <script type="module">
@@ -529,7 +523,7 @@ popup.addEventListener('click',e=>{if(e.target===popup)popup.close()});
         const formError = document.getElementById('form-error');
         const formErrorText = document.getElementById('form-error-text');
         const confirmedGuestName = document.getElementById('confirmed-guest-name');
-        const confirmAnotherBtn = document.getElementById('confirm-another-btn');
+
         let isOpening = false;
         openEnvelopeBtn.addEventListener('click', () => {
             if (isOpening) return;
@@ -601,5 +595,5 @@ try {
  formError.classList.remove("hidden");
 } finally {submitBtn.disabled=false;submitBtnText.textContent="Confirmar"}
 });
-confirmAnotherBtn.onclick=()=>{successScreen.classList.add("hidden");rsvpForm.classList.remove("hidden");guestNameInput.focus()};
+
 </script></body></html>
