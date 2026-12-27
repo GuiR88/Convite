@@ -5,3 +5,5 @@
 4. Nas configurações do projeto Pages, adicione o vínculo D1 com nome DB e selecione o banco. Em Variables and Secrets, crie ADMIN_PASSWORD como Secret com uma senha longa e exclusiva. Não grave a senha no GitHub.
 5. Faça novo deploy. Teste a confirmação no endereço do Pages e consulte a lista em /admin. Compartilhe apenas o link principal com convidados. A página ficará acessível a quem tiver o endereço. Use dados fictícios para os testes.
 O HTML local permite conferir a animação. A confirmação depende das funções online e do D1. Limite por IP por minuto de 10 consultas administrativas e 30 confirmações.
+
+A prévia do WhatsApp usa public/lara-social.jpg e functions/index.js. Compartilhe a URL pública principal do Pages.
