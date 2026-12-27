@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lara • 15 anos">
+<meta property="og:description" content="Você recebeu um convite especial! Abra o envelope e confirme sua presença.">
+<meta property="og:url" content="https://convite-9da.pages.dev/lara">
+<meta property="og:image" content="https://convite-9da.pages.dev/lara-15.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Você está convidado! Lara • 15 anos.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://convite-9da.pages.dev/lara-15.jpg"><title>Lara 15 Anos | Noite Estrelada</title>
+    <!-- Tailwind CSS -->
+    <script src="/lara-7.js"></script>
+    <!-- Fontes do Google (Great Vibes e Alex Brush para o estilo cursivo da arte + Inter) -->
+    
+    
+    
+    <!-- Ícones Lucide -->
+    <script src="/lara-8.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+                        cursive: ['"Alex Brush"', 'cursive'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#030817',
+                            900: '#050d26',
+                            800: '#0a193e',
+                            700: '#12295c',
+                        },
+                        silver: {
+                            100: '#f8fafc',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==========================================
+           FUNDO NOITE ESTRELADA & GLITTER PRATEADO
+           ========================================== */
+        body {
+            background: radial-gradient(ellipse at 50% 20%, #12295c 0%, #0a193e 45%, #050d26 85%, #030817 100%);
+            color: #f8fafc;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Camada de estrelas e poeira de glitter fixa no fundo */
+        .starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 12px rgba(226, 232, 240, 0.6);
+            animation: twinkle var(--duration, 3s) infinite ease-in-out var(--delay, 0s);
+            opacity: 0.2;
+        }
+
+        .star-cross {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            animation: twinkleCross var(--duration, 4s) infinite ease-in-out var(--delay, 0s);
+            opacity: 0.3;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes twinkleCross {
+            0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+        }
+
+        /* Efeito de texto prateado metálico/glitter */
+        .silver-glitter-text {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 25%, #f8fafc 48%, #94a3b8 72%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(226, 232, 240, 0.35));
+            animation: shimmerText 5s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* ==========================================
+           ESTILOS 3D REALISTAS DO ENVELOPE AZUL-MARINHO
+           ========================================== */
+        .envelope-stage {
+            perspective: 1400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 90vw;
+            max-width: 400px;
+            aspect-ratio: 3 / 2;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        /* Corpo traseiro do envelope */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #06102c 0%, #0a193e 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.25);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.75), 0 0 35px rgba(226, 232, 240, 0.08);
+            z-index: 1;
+        }
+
+        /* Cartão/papel do convite que desliza de dentro */
+        .envelope-letter {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 8%;
+            bottom: 8%;
+            background: radial-gradient(circle at 50% 30%, #12295c 0%, #050d26 100%);
+            border-radius: 10px;
+            border: 1.5px solid rgba(226, 232, 240, 0.55);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            /* Transições lentas e realistas controladas via classes de etapa */
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, box-shadow 1.2s ease;
+        }
+
+        /* Abas laterais e inferior (frente do envelope) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0c1e4a 0%, #071330 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-left: 1px solid rgba(226, 232, 240, 0.2);
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #0c1e4a 0%, #071330 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-right: 1px solid rgba(226, 232, 240, 0.2);
+        }
+
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #06112e 0%, #0e2456 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            filter: drop-shadow(0 -3px 8px rgba(0, 0, 0, 0.45));
+        }
+
+        /* Filetes prateados decorativos na frente do envelope */
+        .envelope-silver-trim {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 12px;
+            border: 1.5px solid rgba(226, 232, 240, 0.35);
+            box-shadow: inset 0 0 18px rgba(226, 232, 240, 0.08);
+        }
+
+        /* Aba triangular superior que abre para cima devagar */
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #15316b 0%, #0a193e 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            /* Animação lenta de 1.4s abrindo para cima */
+            transition: transform 1.4s cubic-bezier(0.35, 0, 0.25, 1), z-index 0s 0.7s;
+            z-index: 4;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* Selo/Adesivo em formato de coração prateado com texto APERTE */
+        .heart-seal-btn {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            animation: heartPulse 2s infinite ease-in-out;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .heart-seal-btn:hover {
+            filter: brightness(1.12);
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            15% { transform: translate(-50%, -50%) scale(1.08); }
+            30% { transform: translate(-50%, -50%) scale(1); }
+            45% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        /* ETAPA 1: Coração desaparece suavemente */
+        .envelope-wrapper.step-seal-fade .heart-seal-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.35);
+            pointer-events: none;
+            animation: none;
+        }
+
+        /* ETAPA 2: Aba superior abre PARA CIMA devagar (1.4s) */
+        .envelope-wrapper.step-flap-open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* ETAPA 3: Papel desliza PARA CIMA lentamente (1.5s) */
+        .envelope-wrapper.step-letter-slide .envelope-letter {
+            transform: translateY(-78%);
+            z-index: 6;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(226, 232, 240, 0.2);
+        }
+
+        /* ETAPA 4: Papel vem PARA FRENTE (zoom suave) */
+        .envelope-wrapper.step-letter-front .envelope-letter {
+            transform: translateY(-30%) scale(1.22);
+            z-index: 10;
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Animação do convite completo ao entrar na tela */
+        .fade-in-up {
+            animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050d26;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+            border: 1px solid rgba(226, 232, 240, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+<style>
+@font-face{font-family:'Great Vibes';src:url(/lara-9.ttf)}
+body{background:radial-gradient(ellipse at 50% 48%,#183d82 0,#081d48 38%,#030b22 72%,#010514) fixed!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#envelope-view{min-height:100svh;gap:clamp(25px,5svh,58px);text-align:center;color:#eef6ff}
+body:has(#envelope-view:not(.hidden)) footer{display:none}
+#hero{transition:.45s}
+#hero h1{font:normal min(30vw,16svh,150px)/.98 'Great Vibes';padding:.09em .32em 0 .18em;background:linear-gradient(165deg,#94afd8 15%,white 37%,#a2bada 50%,white 62%,#a8b6d3);background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #83baff77)}
+#hero svg{margin:auto auto -6px;width:min(17vw,9svh,86px);filter:drop-shadow(0 0 6px #a8ceff)}
+#hero p,.date{font:normal clamp(13px,2svh,18px) Georgia;letter-spacing:.34em;display:flex;align-items:center;gap:16px;justify-content:center}
+#hero p:before,#hero p:after{content:'';width:62px;height:1px;background:linear-gradient(90deg,transparent,#fff)}
+#hero p:after{transform:rotate(180deg)}
+.envelope-wrapper{width:min(84vw,66svh,535px);max-width:none;aspect-ratio:1.64;cursor:default;transform-style:flat;filter:drop-shadow(0 22px 19px #0009)}
+.envelope-silver-trim{display:none}
+.flap-left,.flap-right,.flap-bottom,.flap-top{background:linear-gradient(132deg,#5578b7,#1c4083 25%,#0c2558 63%,#284986)}
+.flap-right{background:linear-gradient(50deg,#071d4a,#335da2)}
+.flap-bottom{background:linear-gradient(150deg,#456eb1,#132e69 60%,#0a1d4d)}
+.flap-top{clip-path:none;background:none;filter:drop-shadow(0 7px 5px #0009);transition:transform .9s,z-index 0s .45s}
+.flap-top svg{width:100%;height:100%}
+.envelope-front:after,.flap-top:after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.34' d='M0 0h155v155H0z'/%3E%3C/svg%3E");mix-blend-mode:screen;box-shadow:inset 0 0 2px white}
+.flap-top:after{clip-path:polygon(0 0,100% 0,50% 100%)}
+.heart-seal-btn{width:20%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#8492ae,white,#7888a3,white,#8294ba,#fff,#687895,#fff,#8492ae);box-shadow:0 7px 12px #0009,inset 0 0 2px 1px white;display:grid;place-items:center;animation:gleam 3s ease-in-out infinite}
+.heart-seal-btn span{border-radius:50%;width:85%;height:85%;background:linear-gradient(135deg,#8696b5,white 42%,#abbad2 75%,white);box-shadow:0 1px 2px white,inset 1px 2px 4px #364a73;display:grid;place-content:center;font:bold min(2.35vw,1.8svh,15px) Georgia;color:#102650;letter-spacing:.05em;text-shadow:0 1px white}
+.heart-seal-btn:focus-visible{outline:2px solid white;outline-offset:5px}
+.date{letter-spacing:.22em}.hint{margin-top:15px;font:italic 17px Georgia;color:#d8e6ff}
+#envelope-view:has(.step-seal-fade) #hero{opacity:0}
+#guest-view>div>div:first-child{border-radius:6px}
+@keyframes gleam{50%{filter:brightness(1.1) drop-shadow(0 0 9px #bbd7ff99)}}
+body:has(#guest-view:not(.hidden)) footer{background:#030b22cc}
+</style>
+<style>#guest-view>div>div:first-child{border:none;border-radius:0}#guest-view>div{max-width:min(96vw,60svh)}</style><style>body:has(#guest-view:not(.hidden)) footer{display:none}#guest-view{min-height:100svh;padding:10px}</style><style>
+.envelope-letter{padding:0;background:radial-gradient(ellipse at 50% 46%,#153875,#061635 58%,#02091d);border:1px solid #c4daff;transition:transform .85s cubic-bezier(.22,.7,.28,1),box-shadow .65s}
+.envelope-letter svg{width:100%;height:100%}
+#envelope-view>div:last-child{transition:opacity .35s}
+#envelope-view:has(.step-seal-fade)>div:last-child{opacity:0}
+.envelope-wrapper.step-letter-front .envelope-letter{transform:translateY(-32%) scale(1.21);box-shadow:0 0 0 120vmax #01081bd9,0 0 52px #649bff7a}
+</style><style>
+#presence{width:100%;margin-bottom:24px;padding:21px clamp(20px,6vw,34px) 27px;border:1px solid #c6d8f6;border-radius:22px;background:radial-gradient(ellipse at top,#193867,#071733 54%,#030b22);box-shadow:0 15px 35px #0007, inset 0 0 0 5px #071634,inset 0 0 0 6px #adccff47;color:#eff6ff}
+#presence .ornament{display:flex;align-items:center;justify-content:center;gap:12px;font:17px Georgia;text-shadow:0 0 10px #aad6ff}
+.ornament:before,.ornament:after{content:"";width:22%;height:1px;background:linear-gradient(90deg,transparent,#c6dcff)}
+.ornament:after{transform:rotate(180deg)}
+#rsvp-title{font:normal clamp(26px,8.6vw,43px)/1.3 'Great Vibes';text-align:center;margin:8px 0 18px;text-shadow:0 0 12px #a9c9ff63}
+#presence label{display:block;font:500 14px system-ui;margin:15px 0 7px}
+#presence .field{display:flex;align-items:center;gap:11px;background:#020c22a6;border:1px solid #839cc1;border-radius:12px;padding:0 14px;color:#c4dafa}
+#presence svg{width:19px;height:19px;flex:none}
+#presence input{min-width:0;width:100%;background:transparent;color:white;font:16px system-ui;height:49px;outline:none}
+#presence input::placeholder{color:#a5b5cf}
+#presence .field:focus-within,#submit-btn:focus-visible{outline:2px solid #cde6ff;outline-offset:2px}
+#open-rsvp,#submit-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:23px;height:52px;border-radius:30px;color:#0b2041;border:1px solid white;background:linear-gradient(115deg,#95abc9,#f8fbff 38%,#cfddf2 72%,#f6faff);box-shadow:0 4px 18px #8baeff38,inset 0 -3px 4px #5c739655;font:600 17px system-ui;cursor:pointer}
+#submit-btn:hover{filter:brightness(1.08)}#submit-btn:active{transform:scale(.98)}
+#privacy{margin:14px auto 0;text-align:center;font:13px/1.45 system-ui;color:#c3d2ed}
+#form-error{margin-top:12px}
+</style><style>
+#open-rsvp{margin:0 0 12px;max-width:400px;flex-shrink:0}
+#open-rsvp:hover{filter:brightness(1.08)}
+#rsvp-dialog{margin:auto;inset:0;border:none;background:transparent;padding:0;width:min(92vw,440px);max-height:92dvh;border-radius:22px;overflow:auto}
+#rsvp-dialog::backdrop{background:#010719cc;backdrop-filter:blur(5px)}
+#rsvp-dialog #presence{margin:0}
+#close-rsvp{position:absolute;top:8px;right:9px;width:42px;height:42px;color:white;font:26px Georgia;cursor:pointer;border-radius:50%}
+#close-rsvp:hover{background:#ffffff18}
+html:has(#rsvp-dialog[open]){overflow:hidden}
+</style></head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-slate-200/20 selection:text-white">
+
+    <canvas id="sky"></canvas><script>
+function skyDraw(){
+const c=document.querySelector('#sky'),g=c.getContext('2d'),w=innerWidth,h=innerHeight;c.width=w*2;c.height=h*2;g.scale(2,2);
+for(let i=0;i<11500;i++){
+let t=Math.random(),x=w*t,y=Math.random()*h,r=Math.random()**4*1.35+.18;
+if(i>650){y=h*(.035+.26*t**3)+Math.pow(Math.random(),4)*h*.13*(Math.random()-.5)+Math.random()*4;if(i%2){x=w-x;y=h-y}}
+g.fillStyle='rgba(211,229,255,'+Math.random()+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+if(i%709==0){let a=5+Math.random()*13;g.save();g.translate(x,y);g.fillStyle='white';g.shadowColor='#92caff';g.shadowBlur=12;for(let j=0;j<4;j++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(-1.6,0);g.lineTo(0,a);g.lineTo(1.6,0);g.fill()}g.restore()}
+}}
+skyDraw();addEventListener('resize',skyDraw)
+</script>
+<!-- Fundo animado de céu estrelado e glitter prateado -->
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==========================================
+         TELA 1: ENVELOPE 3D INTERATIVO
+         ========================================== -->
+    <section id="envelope-view" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 min-h-[85vh] transition-all duration-700 ease-in-out">
+        <header id="hero"><svg viewBox="0 0 100 58" fill="none" stroke="white" stroke-width="2"><path d="M15 44L5 15Q30 45 26 9Q43 44 50 5Q57 44 74 9Q70 45 95 15L85 44Q50 36 15 44ZM16 49Q50 41 84 49M18 54Q50 46 82 54"/><g fill="white"><circle cx="5" cy="15" r="3"/><circle cx="26" cy="9" r="3"/><circle cx="50" cy="5" r="3.5"/><circle cx="74" cy="9" r="3"/><circle cx="95" cy="15" r="3"/><path d="M50 22l4 8-4 6-4-6Z"/></g></svg><h1>Lara</h1><p>15 ANOS</p></header><div class="envelope-stage">
+            <div id="envelope-wrapper" class="envelope-wrapper">
+                <!-- Fundo do envelope -->
+                <div class="envelope-back"></div>
+
+                <!-- Papel/Convite que desliza de dentro -->
+                <div class="envelope-letter"><svg viewBox="0 0 540 307" fill="#fff" xmlns="http://www.w3.org/2000/svg" aria-label="Lara" role="img">
+<defs><linearGradient id="moon" x2=".18" y2="1"><stop stop-color="white"/><stop offset=".32" stop-color="#adc6ee"/><stop offset=".56" stop-color="white"/><stop offset=".8" stop-color="#b3c4e4"/><stop offset="1" stop-color="white"/></linearGradient></defs>
+<circle cx="155" cy="136" r="0.55" opacity="0.61"/><circle cx="469" cy="106" r="0.55" opacity="0.74"/><circle cx="365" cy="52" r="0.8" opacity="0.27"/><circle cx="62" cy="175" r="0.8" opacity="0.93"/><circle cx="452" cy="36" r="0.55" opacity="0.59"/><circle cx="330" cy="227" r="0.8" opacity="0.18"/><circle cx="126" cy="283" r="0.55" opacity="0.70"/><circle cx="354" cy="144" r="0.8" opacity="0.96"/><circle cx="331" cy="275" r="0.8" opacity="0.28"/><circle cx="289" cy="106" r="1.5" opacity="0.05"/><circle cx="45" cy="226" r="1" opacity="0.51"/><circle cx="431" cy="215" r="0.8" opacity="0.31"/><circle cx="394" cy="215" r="0.55" opacity="0.30"/><circle cx="455" cy="282" r="1.5" opacity="0.09"/><circle cx="466" cy="194" r="0.55" opacity="0.43"/><circle cx="424" cy="41" r="0.8" opacity="0.51"/><circle cx="422" cy="15" r="0.55" opacity="0.46"/><circle cx="210" cy="99" r="0.55" opacity="0.55"/><circle cx="369" cy="103" r="1" opacity="0.91"/><circle cx="207" cy="239" r="0.55" opacity="0.06"/><circle cx="149" cy="115" r="0.55" opacity="0.05"/><circle cx="432" cy="74" r="0.8" opacity="0.92"/><circle cx="483" cy="34" r="0.55" opacity="0.50"/><circle cx="150" cy="157" r="1.5" opacity="0.48"/><circle cx="79" cy="193" r="0.55" opacity="0.82"/><circle cx="277" cy="73" r="0.55" opacity="0.19"/><circle cx="370" cy="44" r="1" opacity="0.10"/><circle cx="456" cy="149" r="0.8" opacity="0.04"/><circle cx="207" cy="192" r="0.55" opacity="0.99"/><circle cx="273" cy="261" r="0.55" opacity="0.18"/><circle cx="294" cy="61" r="1.5" opacity="0.62"/><circle cx="424" cy="188" r="0.55" opacity="0.73"/><circle cx="196" cy="31" r="0.8" opacity="0.38"/><circle cx="45" cy="117" r="0.8" opacity="0.75"/><circle cx="403" cy="37" r="1.5" opacity="0.46"/><circle cx="266" cy="130" r="0.55" opacity="0.27"/><circle cx="78" cy="92" r="0.8" opacity="0.89"/><circle cx="338" cy="41" r="0.55" opacity="0.50"/><circle cx="298" cy="33" r="1.5" opacity="0.70"/><circle cx="295" cy="14" r="0.8" opacity="0.63"/><circle cx="475" cy="131" r="1.5" opacity="0.53"/><circle cx="155" cy="193" r="1" opacity="0.26"/><circle cx="21" cy="206" r="0.55" opacity="0.18"/><circle cx="382" cy="154" r="1" opacity="0.19"/><circle cx="296" cy="281" r="0.8" opacity="0.35"/><circle cx="519" cy="267" r="0.8" opacity="0.97"/><circle cx="207" cy="267" r="1.5" opacity="0.34"/><circle cx="91" cy="210" r="0.8" opacity="0.71"/><circle cx="99" cy="37" r="1.5" opacity="0.34"/><circle cx="67" cy="277" r="0.8" opacity="0.20"/><circle cx="382" cy="12" r="1" opacity="0.77"/><circle cx="34" cy="70" r="0.55" opacity="0.81"/><circle cx="78" cy="62" r="0.55" opacity="0.92"/><circle cx="275" cy="270" r="1" opacity="0.94"/><circle cx="433" cy="281" r="1" opacity="0.32"/><circle cx="65" cy="131" r="1" opacity="0.68"/><circle cx="15" cy="134" r="0.8" opacity="0.06"/><circle cx="334" cy="164" r="0.55" opacity="0.94"/><circle cx="127" cy="64" r="1.5" opacity="0.82"/><circle cx="191" cy="93" r="1.5" opacity="0.28"/><circle cx="415" cy="193" r="0.8" opacity="0.81"/><circle cx="326" cy="132" r="0.8" opacity="0.88"/><circle cx="395" cy="32" r="1.5" opacity="0.95"/><circle cx="234" cy="59" r="0.8" opacity="0.82"/><circle cx="329" cy="83" r="1.5" opacity="0.05"/><circle cx="261" cy="90" r="0.55" opacity="0.56"/><circle cx="346" cy="97" r="1.5" opacity="0.07"/><circle cx="359" cy="117" r="1.5" opacity="0.13"/><circle cx="481" cy="234" r="0.55" opacity="0.39"/><circle cx="481" cy="237" r="1" opacity="0.21"/><circle cx="22" cy="53" r="0.55" opacity="0.15"/><circle cx="476" cy="52" r="0.8" opacity="0.56"/><circle cx="285" cy="76" r="0.55" opacity="0.76"/><circle cx="177" cy="167" r="0.8" opacity="0.59"/><circle cx="215" cy="184" r="1.5" opacity="0.45"/><circle cx="191" cy="219" r="1.5" opacity="0.56"/><circle cx="447" cy="146" r="0.8" opacity="0.78"/><circle cx="242" cy="283" r="1" opacity="0.68"/><circle cx="59" cy="134" r="0.8" opacity="0.35"/><circle cx="393" cy="75" r="0.8" opacity="0.35"/><circle cx="395" cy="77" r="0.8" opacity="0.05"/><circle cx="327" cy="67" r="0.8" opacity="0.81"/><circle cx="250" cy="214" r="0.8" opacity="0.10"/><circle cx="279" cy="18" r="0.55" opacity="0.17"/><circle cx="355" cy="92" r="1.5" opacity="0.94"/><circle cx="176" cy="63" r="1" opacity="0.37"/><circle cx="499" cy="99" r="0.8" opacity="0.71"/><circle cx="525" cy="142" r="1.5" opacity="0.54"/><circle cx="345" cy="176" r="0.8" opacity="0.85"/><circle cx="63" cy="75" r="1" opacity="0.07"/><circle cx="434" cy="183" r="1.5" opacity="0.77"/><circle cx="108" cy="130" r="1.5" opacity="0.26"/><circle cx="363" cy="151" r="0.8" opacity="0.73"/><circle cx="347" cy="216" r="0.55" opacity="0.90"/><circle cx="370" cy="287" r="0.55" opacity="0.16"/><circle cx="24" cy="243" r="1.5" opacity="0.42"/><circle cx="381" cy="26" r="1.5" opacity="0.39"/><circle cx="307" cy="68" r="0.8" opacity="0.93"/><circle cx="124" cy="33" r="1.5" opacity="0.82"/><circle cx="335" cy="218" r="0.8" opacity="0.45"/><circle cx="181" cy="44" r="0.55" opacity="0.99"/><circle cx="209" cy="145" r="1.5" opacity="0.76"/><circle cx="511" cy="155" r="1" opacity="0.61"/><circle cx="378" cy="150" r="1" opacity="0.31"/><circle cx="492" cy="125" r="0.8" opacity="0.19"/><circle cx="411" cy="89" r="0.55" opacity="0.81"/><circle cx="299" cy="197" r="0.55" opacity="0.81"/><circle cx="482" cy="281" r="1.5" opacity="0.19"/><circle cx="228" cy="88" r="1" opacity="0.04"/><circle cx="41" cy="264" r="0.55" opacity="0.55"/><circle cx="239" cy="69" r="0.8" opacity="0.96"/><circle cx="436" cy="99" r="0.8" opacity="0.26"/><circle cx="259" cy="258" r="1.5" opacity="0.11"/><circle cx="365" cy="81" r="1" opacity="0.13"/><circle cx="313" cy="132" r="1" opacity="0.35"/><circle cx="294" cy="47" r="1" opacity="0.68"/><circle cx="240" cy="114" r="0.8" opacity="0.13"/><circle cx="339" cy="141" r="0.8" opacity="0.96"/><circle cx="245" cy="37" r="1.5" opacity="0.83"/><circle cx="312" cy="69" r="0.55" opacity="0.42"/><circle cx="13" cy="22" r="1.5" opacity="0.75"/><circle cx="434" cy="277" r="0.8" opacity="0.76"/><circle cx="257" cy="101" r="1" opacity="0.26"/><circle cx="338" cy="93" r="0.55" opacity="0.06"/><circle cx="464" cy="132" r="1" opacity="0.23"/><circle cx="142" cy="152" r="1" opacity="0.68"/><circle cx="58" cy="271" r="0.55" opacity="0.58"/><circle cx="37" cy="27" r="1" opacity="0.95"/><circle cx="398" cy="209" r="0.55" opacity="0.35"/><circle cx="525" cy="62" r="1" opacity="0.11"/><circle cx="522" cy="194" r="1.5" opacity="0.21"/><circle cx="153" cy="60" r="1" opacity="0.06"/><circle cx="405" cy="178" r="1" opacity="0.83"/><circle cx="136" cy="151" r="1" opacity="0.77"/><circle cx="387" cy="150" r="0.55" opacity="0.28"/><circle cx="366" cy="172" r="1" opacity="0.41"/><circle cx="188" cy="62" r="1.5" opacity="0.16"/><circle cx="255" cy="100" r="0.8" opacity="0.71"/><circle cx="103" cy="203" r="1.5" opacity="0.82"/><circle cx="509" cy="240" r="1.5" opacity="0.09"/><circle cx="374" cy="259" r="0.55" opacity="0.49"/><circle cx="296" cy="84" r="1.5" opacity="0.54"/><circle cx="465" cy="214" r="1.5" opacity="0.42"/><circle cx="499" cy="202" r="1.5" opacity="0.90"/><circle cx="507" cy="169" r="0.55" opacity="0.37"/><circle cx="30" cy="189" r="0.55" opacity="0.48"/><circle cx="298" cy="210" r="0.55" opacity="0.87"/><circle cx="426" cy="189" r="1.5" opacity="0.21"/><circle cx="402" cy="104" r="0.8" opacity="0.36"/><circle cx="65" cy="279" r="1" opacity="0.05"/><circle cx="103" cy="25" r="0.55" opacity="0.76"/><circle cx="442" cy="275" r="0.8" opacity="0.57"/><circle cx="144" cy="273" r="0.55" opacity="0.58"/><circle cx="135" cy="288" r="1" opacity="0.04"/><circle cx="412" cy="182" r="0.8" opacity="0.97"/><circle cx="59" cy="54" r="0.8" opacity="0.54"/><circle cx="190" cy="290" r="0.8" opacity="0.10"/><circle cx="179" cy="157" r="1" opacity="0.18"/><circle cx="472" cy="184" r="0.55" opacity="0.55"/><circle cx="375" cy="207" r="0.8" opacity="0.30"/><circle cx="420" cy="151" r="0.8" opacity="0.31"/><circle cx="244" cy="36" r="1" opacity="0.29"/><circle cx="90" cy="91" r="0.8" opacity="1.00"/><circle cx="369" cy="280" r="1" opacity="0.53"/><circle cx="107" cy="255" r="0.8" opacity="0.66"/><circle cx="468" cy="121" r="1" opacity="0.03"/><circle cx="527" cy="20" r="0.55" opacity="0.58"/><circle cx="249" cy="142" r="0.55" opacity="0.75"/><circle cx="412" cy="168" r="1" opacity="0.42"/><circle cx="178" cy="151" r="1.5" opacity="0.30"/><circle cx="77" cy="183" r="0.8" opacity="0.79"/><circle cx="272" cy="32" r="1.5" opacity="0.30"/><circle cx="57" cy="63" r="1.5" opacity="0.73"/><circle cx="104" cy="181" r="1" opacity="0.72"/><circle cx="199" cy="81" r="0.8" opacity="0.78"/><circle cx="226" cy="257" r="0.55" opacity="0.49"/><circle cx="436" cy="66" r="1.5" opacity="0.85"/><circle cx="451" cy="99" r="1" opacity="0.50"/><circle cx="240" cy="262" r="1.5" opacity="0.30"/><circle cx="469" cy="139" r="1" opacity="0.53"/><circle cx="249" cy="222" r="0.8" opacity="0.72"/><circle cx="132" cy="234" r="1.5" opacity="0.23"/><circle cx="519" cy="259" r="0.55" opacity="0.93"/><circle cx="271" cy="223" r="0.55" opacity="0.24"/><circle cx="266" cy="179" r="1.5" opacity="0.84"/><circle cx="164" cy="231" r="0.8" opacity="0.86"/><circle cx="469" cy="43" r="1" opacity="0.70"/><circle cx="264" cy="256" r="0.8" opacity="0.91"/><circle cx="348" cy="32" r="0.8" opacity="0.63"/><circle cx="177" cy="34" r="0.8" opacity="0.38"/><circle cx="95" cy="283" r="0.55" opacity="0.38"/><circle cx="31" cy="234" r="1" opacity="0.75"/><circle cx="387" cy="213" r="1" opacity="0.04"/><circle cx="174" cy="102" r="1" opacity="0.75"/><circle cx="340" cy="197" r="0.8" opacity="0.67"/><circle cx="466" cy="16" r="0.55" opacity="0.45"/><circle cx="409" cy="155" r="1.5" opacity="0.10"/><circle cx="521" cy="272" r="0.8" opacity="0.05"/><circle cx="145" cy="97" r="0.8" opacity="1.00"/><circle cx="281" cy="203" r="0.55" opacity="0.36"/><circle cx="392" cy="72" r="0.55" opacity="0.24"/><circle cx="491" cy="116" r="1.5" opacity="0.86"/><circle cx="170" cy="143" r="0.55" opacity="0.29"/><circle cx="12" cy="62" r="0.55" opacity="0.24"/><circle cx="423" cy="46" r="0.8" opacity="0.62"/><circle cx="171" cy="177" r="1.5" opacity="0.88"/><circle cx="107" cy="285" r="0.55" opacity="0.02"/><circle cx="43" cy="267" r="1" opacity="0.15"/><circle cx="148" cy="148" r="0.55" opacity="0.36"/><circle cx="283" cy="161" r="1.5" opacity="0.87"/><circle cx="485" cy="35" r="0.55" opacity="0.20"/><circle cx="451" cy="260" r="1" opacity="0.35"/><circle cx="470" cy="38" r="0.8" opacity="0.79"/><circle cx="331" cy="46" r="1" opacity="0.17"/><circle cx="465" cy="259" r="1.5" opacity="0.51"/><circle cx="357" cy="122" r="0.8" opacity="0.16"/><circle cx="35" cy="34" r="1" opacity="0.27"/><circle cx="251" cy="82" r="0.55" opacity="0.19"/><circle cx="416" cy="273" r="1" opacity="0.61"/><circle cx="67" cy="260" r="0.8" opacity="0.38"/><circle cx="138" cy="91" r="1" opacity="0.01"/><circle cx="275" cy="242" r="1" opacity="0.96"/><circle cx="465" cy="121" r="0.55" opacity="0.78"/><circle cx="64" cy="179" r="1.5" opacity="0.65"/><circle cx="291" cy="90" r="0.8" opacity="0.14"/><circle cx="84" cy="93" r="0.55" opacity="0.89"/><circle cx="372" cy="163" r="1" opacity="0.68"/><circle cx="288" cy="87" r="0.55" opacity="0.04"/><circle cx="35" cy="76" r="1" opacity="0.53"/><circle cx="184" cy="16" r="0.55" opacity="0.53"/><circle cx="190" cy="51" r="1.5" opacity="0.57"/><circle cx="151" cy="286" r="1" opacity="0.27"/><circle cx="264" cy="113" r="1.5" opacity="0.16"/><circle cx="395" cy="70" r="0.8" opacity="0.02"/><circle cx="314" cy="70" r="1" opacity="0.02"/><circle cx="171" cy="236" r="1" opacity="0.17"/><circle cx="461" cy="87" r="1.5" opacity="0.77"/><circle cx="444" cy="186" r="0.55" opacity="0.81"/><circle cx="12" cy="132" r="1.5" opacity="0.74"/><circle cx="391" cy="36" r="0.55" opacity="0.57"/><g style="filter:drop-shadow(0 0 5px #a9d6ff)"><path transform="translate(52 54) scale(1)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(87 89) scale(0.45)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(484 230) scale(1)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(439 61) scale(0.7)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(92 213) scale(0.8)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(270 256) scale(0.8)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(468 112) scale(0.4)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/><path transform="translate(425 245) scale(0.4)" d="M0 -18 Q1 -1 14 0 Q1 1 0 18 Q-1 1 -14 0 Q-1 -1 0 -18"/></g>
+<g stroke="url(#moon)" fill="none"><path d="M34 11H506Q506 34 529 34V273Q506 273 506 296H34Q34 273 11 273V34Q34 34 34 11Z"/>
+<path d="M12 64V12H64M476 12H528V64M12 243V295H64M476 295H528V243" stroke-width="2"/>
+<path d="M166 256H251M289 256H374M240 48Q270 90 254 39Q270 74 270 30Q270 74 286 39Q270 90 300 48L290 74Q270 69 250 74ZM251 79Q270 74 289 79" stroke-width="2.5"/></g>
+<g fill="url(#moon)"><circle cx="270" cy="29" r="4"/><circle cx="240" cy="48" r="3"/><circle cx="300" cy="48" r="3"/>
+<text x="264" y="202" text-anchor="middle" style="font:151px 'Great Vibes';filter:drop-shadow(0 0 9px #81b1ff66)">Lara</text></g></svg></div>
+
+                <!-- Abas laterais e inferior (frente do envelope) -->
+                <div class="envelope-front">
+                    <div class="flap-left"></div>
+                    <div class="flap-right"></div>
+                    <div class="flap-bottom"></div>
+                </div>
+
+                <!-- Borda prateada decorativa -->
+                <div class="envelope-silver-trim"></div>
+
+                <!-- Aba superior que abre para cima -->
+                <div class="flap-top"><svg viewBox="0 0 500 168" preserveAspectRatio="none"><defs><linearGradient id="paper" x2=".45" y2="1"><stop stop-color="#577fc4"/><stop offset=".45" stop-color="#284f98"/><stop offset="1" stop-color="#10285d"/></linearGradient><linearGradient id="foil"><stop stop-color="#879aba"/><stop offset=".23" stop-color="white"/><stop offset=".55" stop-color="#879ec6"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="#8195bf"/></linearGradient></defs><path d="M0 0H500L250 168Z" fill="url(#paper)" stroke="url(#foil)" stroke-width="4"/><path d="M10 0L250 161L490 0" fill="none" stroke="url(#foil)"/></svg></div>
+
+                <!-- Selo de coração prateado com botão APERTE -->
+                <button id="open-envelope-btn" type="button" class="heart-seal-btn" aria-label="Aperte para abrir o envelope">
+                    <span>✧<br>APERTE<br>✧</span></button></div></div><div><div class="date">16 ✦ 01 ✦ 2027</div><p class="hint">Toque no selo para abrir</p></div></section>
+
+    <!-- ==========================================
+         TELA 2: CONVITE COMPLETO (ARTE FIEL EM CÓDIGO)
+         ========================================== -->
+    <main id="guest-view" class="hidden relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 w-full">
+        <div class="w-full max-w-md flex flex-col items-center gap-6 fade-in-up">
+            
+            <!-- Cartão do Convite reproduzindo fielmente a arte original -->
+            <div class="relative w-full rounded-[1.75rem] overflow-hidden border border-silver-200/60 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(226,232,240,0.2)] text-center" style="background: radial-gradient(ellipse at 50% 25%, #16306e 0%, #0a193e 45%, #050d26 85%, #020614 100%);">
+                <!-- Imagem original enviada do convite -->
+                <img id="convite-arte-img" src="/lara-10.png" alt="Lara, 15 anos. 16/01/2027 às 14h. Chácara Girassol, R. Profa. Lydia Crocomo Caruso, 06, Parque Rural Fazenda Santa Cândida, Campinas. Trazer kit churrasco." style="display:block;width:100%;height:auto"></div><!-- Área de Confirmação de Presença integrada abaixo do convite -->
+            <button id="open-rsvp" type="button" aria-haspopup="dialog" aria-controls="rsvp-dialog"><i data-lucide="mail-check"></i>Confirma sua presença</button>
+
+        </div>
+    </main><dialog id="rsvp-dialog" aria-label="Confirmar sua presença"><button id="close-rsvp" type="button" aria-label="Fechar">×</button><div id="presence">
+<form id="rsvp-form" aria-labelledby="rsvp-title">
+<div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
+<h2 id="rsvp-title">Confirmar sua presença</h2>
+<label for="guest-name">Nome completo</label>
+<div class="field"><i data-lucide="user-round"></i><input type="text" id="guest-name" autocomplete="name" maxlength="110" required placeholder="Seu nome e sobrenome"></div>
+<label for="guest-phone">Telefone</label>
+<div class="field"><i data-lucide="phone"></i><input type="tel" id="guest-phone" autocomplete="tel" maxlength="22" required placeholder="(19) 99999-9999"></div>
+<p id="form-error" class="hidden text-xs text-red-300 flex items-center gap-1.5 bg-red-950/50 border border-red-400/30 rounded-xl px-3 py-2.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span id="form-error-text"></span>
+                    </p>
+
+                    <button type="submit" id="submit-btn"><i data-lucide="mail-check"></i><span id="submit-btn-text">Confirmar</span></button>
+<p id="privacy">Se você confirmar sua presença e depois não puder comparecer, por favor, avise a organização da festa.</p>
+</form>
+
+                <!-- Tela de Sucesso após confirmar -->
+                <div id="success-screen" class="hidden text-center py-2">
+                    <div class="w-16 h-16 rounded-full bg-white/10 border border-silver-200/60 text-white flex items-center justify-center mx-auto mb-3 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                        <i data-lucide="party-popper" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-script text-4xl silver-glitter-text mb-1">
+                        Presença Confirmada!
+                    </h3>
+                    <p class="text-sm text-silver-200 mb-4">
+                        Obrigada, <strong id="confirmed-guest-name" class="text-white"></strong>! Seu nome já está na lista da festa da Lara.
+                    </p>
+                    
+                </div>
+            </div></dialog>
+    <script type="module">
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+const popup=document.getElementById('rsvp-dialog');
+document.getElementById('open-rsvp').onclick=()=>popup.showModal();
+document.getElementById('close-rsvp').onclick=()=>popup.close();
+popup.addEventListener('click',e=>{if(e.target===popup)popup.close()});
+
+        // Gera o céu estrelado e partículas de glitter prateado
+        function createStarfield() {
+            const container = document.getElementById('starfield');
+            if (!container) return;
+
+            const starCount = 90;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.6 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.setProperty('--duration', `${Math.random() * 3.5 + 2}s`);
+                star.style.setProperty('--delay', `${Math.random() * 4}s`);
+                container.appendChild(star);
+            }
+
+            // Estrelas de 4 pontas (brilho da arte)
+            const crossCount = 18;
+            for (let i = 0; i < crossCount; i++) {
+                const cross = document.createElement('div');
+                cross.className = 'star-cross';
+                cross.style.top = `${Math.random() * 100}%`;
+                cross.style.left = `${Math.random() * 100}%`;
+                cross.style.setProperty('--duration', `${Math.random() * 3 + 2.5}s`);
+                cross.style.setProperty('--delay', `${Math.random() * 3}s`);
+                cross.innerHTML = `<svg viewBox="0 0 24 24" fill="#ffffff" width="100%" height="100%"><path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10L12 0Z"/></svg>`;
+                container.appendChild(cross);
+            }
+        }
+        createStarfield();
+
+        const envelopeView = document.getElementById('envelope-view');
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+
+        // Elementos do Convite
+        const guestView = document.getElementById('guest-view');
+        const rsvpForm = document.getElementById('rsvp-form');
+        const successScreen = document.getElementById('success-screen');
+        const guestNameInput = document.getElementById('guest-name');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const formError = document.getElementById('form-error');
+        const formErrorText = document.getElementById('form-error-text');
+        const confirmedGuestName = document.getElementById('confirmed-guest-name');
+
+        let isOpening = false;
+        openEnvelopeBtn.addEventListener('click', () => {
+            if (isOpening) return;
+            isOpening = true;
+
+            // Etapa 1: Adesivo de coração some suavemente (0ms)
+            envelopeWrapper.classList.add('step-seal-fade');
+
+            // Etapa 2: Aba superior abre PARA CIMA devagar (inicia em 350ms, dura 1.4s)
+            setTimeout(() => {
+                envelopeWrapper.classList.add('step-flap-open');
+            }, 350);
+
+            // Etapa 3: Após a aba abrir, o papel desliza PARA CIMA lentamente (inicia em 1800ms, dura 1.5s)
+            setTimeout(() => {
+                envelopeWrapper.classList.add('step-letter-slide');
+            }, 1150);
+
+            // Etapa 4: Papel vem PARA FRENTE com zoom suave (inicia em 3350ms)
+            setTimeout(() => {
+                envelopeWrapper.classList.add('step-letter-front');
+            }, 2100);
+
+            // Etapa 5: Transição fluida para a tela completa do convite (inicia em 4350ms)
+            setTimeout(() => {
+                envelopeView.style.opacity = '0';
+                envelopeView.style.transform = 'scale(1.06)';
+                setTimeout(() => {
+                    envelopeView.classList.add('hidden');
+                    guestView.classList.remove('hidden');
+                }, 450);
+            }, 4050);
+        });
+
+        rsvpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const rawName = guestNameInput.value.trim();
+
+            if (rawName.split(/\s+/).filter(word=>/\p{L}/u.test(word)).length < 2) {
+                formErrorText.textContent = "Por favor, digite seu nome completo.";
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            const phoneInput = document.getElementById("guest-phone");
+            const phone = phoneInput.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
+            if (!/^[1-9]\d[2-9]\d{7,8}$/.test(phone) || /[^+\d().\s-]/.test(phoneInput.value)) {
+                formErrorText.textContent = "Digite o telefone com DDD.";
+                formError.classList.remove("hidden");
+                phoneInput.focus();
+                return;
+            }
+
+submitBtn.disabled=true;
+submitBtnText.textContent="Confirmando…";
+try {
+ if(!/^https?:$/.test(location.protocol)) throw Error();
+ const res=await fetch("/api/confirmar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:rawName,telefone:phone}),signal:AbortSignal.timeout(15000)});
+ if(!res.ok || !(await res.json()).ok) throw Error();
+ confirmedGuestName.textContent=rawName;
+ rsvpForm.reset();
+ rsvpForm.classList.add("hidden");
+ successScreen.classList.remove("hidden");
+ successScreen.setAttribute("role","status");
+} catch {
+ formErrorText.textContent=location.protocol==="file:"?"Abra o link online do convite para confirmar.":"Não foi possível verificar a confirmação. Tente novamente pelo link online.";
+ formError.classList.remove("hidden");
+} finally {submitBtn.disabled=false;submitBtnText.textContent="Confirmar"}
+});
+
+</script></body></html>
