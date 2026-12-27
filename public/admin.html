@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lara | Lista de presenças</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193767,#02091b 75%) fixed;color:#f2f7ff;font:16px system-ui;min-height:100vh}main{max-width:680px;margin:auto;padding:10vh 18px;text-align:center}h1{font:italic 42px Georgia;margin:15px 0 30px}small{letter-spacing:.3em}form,section{border:1px solid #b2c4e6;border-radius:22px;padding:25px;background:#071530cf}form{max-width:390px;margin:auto;text-align:left}input,button{font:inherit;border:1px solid #a6b9dc;border-radius:12px;padding:13px}input{width:100%;margin:10px 0 18px;background:#030d23;color:white}button{cursor:pointer;color:#102349;background:linear-gradient(115deg,#adc2e4,white,#b8cbe6);font-weight:600}form button{width:100%}article{text-align:left;padding:16px 0;border-top:1px solid #627697;overflow-wrap:anywhere}span{display:block;color:#c4d3eb;margin-top:5px}#rows{margin-top:20px}h2{font:26px Georgia}#msg{color:#ffe0d0}
+</style>
+<main><small>✧ LARA · 15 ANOS ✧</small><h1>Lista de presenças</h1>
+<form id="login"><label for="pw">Senha da organização</label><input id="pw" type="password" autocomplete="current-password" required><button>Entrar</button></form>
+<p id="msg" role="alert"></p><section hidden id="panel"><h2 id="count"></h2><button id="refresh">Atualizar</button> <button id="logout">Sair</button><div id="rows"></div></section></main>
+<script>
+let token="",version=0,timer;
+function exit(){version++;token="";rows.replaceChildren();count.textContent="";panel.hidden=true;login.hidden=false;login.reset();msg.textContent="";clearTimeout(timer)}
+async function load(){
+ const id=++version;
+ try{
+ const r=await fetch("/api/lista",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:"{}"});
+ const data=await r.json();if(id!==version)return;
+ if(!r.ok){exit();msg.textContent=r.status===401?"Senha incorreta.":r.status===429?"Aguarde um minuto para tentar novamente.":"Lista indisponível.";return}
+ msg.textContent="";login.hidden=true;panel.hidden=false;rows.replaceChildren();
+ count.textContent=data.lista.length===1?"1 presença confirmada":data.lista.length+" presenças confirmadas";
+ for(const g of data.lista){
+ const item=document.createElement("article"),nameEl=document.createElement("strong"),details=document.createElement("span");
+ nameEl.textContent=g.nome;
+ details.textContent=g.telefone.replace(/^(..)(.+)(....)$/,"($1) $2-$3")+" · "+new Date(g.criado_em.replace(" ","T")+"Z").toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"});
+ item.append(nameEl,details);rows.append(item)}
+ clearTimeout(timer);timer=setTimeout(exit,600000)
+ }catch{if(id===version){exit();msg.textContent="Não foi possível acessar a lista."}}
+}
+login.onsubmit=e=>{e.preventDefault();token=encodeURIComponent(pw.value);pw.value="";load()};
+document.querySelector("#refresh").onclick=load;logout.onclick=exit;addEventListener("pagehide",exit)
+</script></html>
