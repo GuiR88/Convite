@@ -5,7 +5,8 @@ const hash = value=>crypto.subtle.digest("SHA-256",new TextEncoder().encode(valu
 export async function onRequest({request:req,env}){
   const url=new URL(req.url)
   if(!url.pathname.startsWith("/api/")) return json({},404)
-  const admin=url.pathname==="/api/lista"
+  const deleting=url.pathname==="/api/deletar"
+  const admin=deleting || url.pathname==="/api/lista"
   if(!admin && url.pathname!=="/api/confirmar")return json({},404)
   if(req.method!=="POST")return json({},405)
   if(req.headers.get("Origin")!==url.origin || req.headers.get("Content-Type")!=="application/json")return json({},403)
@@ -21,7 +22,13 @@ export async function onRequest({request:req,env}){
     if(!env.ADMIN_PASSWORD)return json({},503)
     const token=req.headers.get("Authorization")||""
     if(!crypto.subtle.timingSafeEqual(await hash(token),await hash("Bearer "+encodeURIComponent(env.ADMIN_PASSWORD))))return json({},401)
-    const {results}=await env.DB.prepare("SELECT nome, telefone, criado_em FROM confirmacoes ORDER BY id DESC").all()
+    if(deleting){
+      const g=await req.json().catch(()=>null)
+      if(!Number.isSafeInteger(g?.id)||g.id<1||!["nome","telefone","criado_em"].every(k=>typeof g[k]==="string"))return json({},400)
+      const result=await env.DB.prepare("DELETE FROM confirmacoes WHERE id=? AND nome=? AND telefone=? AND criado_em=?").bind(g.id,g.nome,g.telefone,g.criado_em).run()
+      if(result.meta.changes!==1)return json({},409)
+    }
+    const {results}=await env.DB.prepare("SELECT id, nome, telefone, criado_em FROM confirmacoes ORDER BY id DESC").all()
     return json({lista:results})
    }
    const data=await req.json().catch(()=>null)
